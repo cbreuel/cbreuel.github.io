@@ -18,6 +18,8 @@ Each linkable entry has:
 | `wayback` | Internet Archive snapshot (filled in automatically by the archive job)  |
 | `lang`    | `pt-BR` for Portuguese content                                          |
 | `dead`    | `true` when the original is offline, so the page says so                |
+| `altUrls` | other addresses of the same page, tried when looking for a snapshot     |
+| `documents` | original files to keep a copy of, e.g. a paper PDF                    |
 
 ## Permanent copies of linked content
 
@@ -38,7 +40,8 @@ to their Wayback record only; the video files themselves are not stored.
 
 Other preserved files:
 
-- `public/archive/jot-2008/article.pdf`: full text of the JOT 2008 paper.
+- Full texts of the JOT 2008 paper and the USP dissertation (`documents` entries in
+  `content.json`, downloaded by the same job).
 - `public/archive/google-sites/`: screenshot and HTML of the old Google Sites page.
 - `public/img/`: images from the old site (portrait, talk thumbnails, Época Negócios clipping).
 

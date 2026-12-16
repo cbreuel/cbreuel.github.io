@@ -112,6 +112,11 @@ async function renderOnce(browser, view, file) {
       )),
     );
     if (text < 300) throw new Error(`archived page looks empty (${text} chars)`);
+    const title = await page.title();
+    const head = await page.evaluate(() => document.body?.innerText.slice(0, 400) ?? '');
+    if (/\b(404|page not found|not found)\b/i.test(title) || /^\s*(page not found|404)\b/i.test(head)) {
+      throw new Error(`archived page is an error page ("${title}")`);
+    }
     fs.mkdirSync(path.dirname(file), { recursive: true });
     await page.emulateMedia({ media: 'screen' });
     await page.pdf({
@@ -126,39 +131,76 @@ async function renderOnce(browser, view, file) {
   }
 }
 
+// Original documents (paper PDFs etc.): fetched directly, or from the Wayback
+// Machine's raw copy ("id_") if the source refuses or is gone.
+async function fetchDocument(doc, file) {
+  const sources = [doc.url, `https://web.archive.org/web/2id_/${doc.url}`];
+  for (const src of sources) {
+    try {
+      const r = await fetch(src);
+      const type = r.headers.get('content-type') ?? '';
+      if (!r.ok || type.includes('text/html')) throw new Error(`${r.status} ${type}`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+      return src;
+    } catch (e) {
+      console.log(`  document fetch failed from ${src}: ${e.message}`);
+    }
+  }
+  return null;
+}
+
 const browser = await chromium.launch();
 const failures = [];
 for (const item of items) {
   console.log(`${item.slug}: ${item.url}`);
-  // The snapshot may be of the original URL or of one of `altUrls` (places
-  // the same page has lived, e.g. after a publication moved domains).
-  let ts = null, snapUrl = item.url;
-  const known = item.wayback?.match(/\/web\/(\d{14})\/(.+)$/);
-  if (known) [, ts, snapUrl] = known;
-  for (const u of known ? [] : [item.url, ...(item.altUrls ?? [])]) {
-    ts = await closestSnapshot(u);
-    if (ts) { snapUrl = u; break; }
-    await sleep(1500);
+
+  for (const doc of item.documents ?? []) {
+    const file = path.join(OUT, item.slug, doc.file);
+    if (fs.existsSync(file) && !force) continue;
+    const src = await fetchDocument(doc, file);
+    if (src) console.log(`  saved ${path.relative(ROOT, file)} from ${src}`);
+    else failures.push(`${item.slug}/${doc.file}`);
   }
-  if (!ts) ts = await savePageNow(item.url);
-  if (!ts) {
-    console.log('  no Wayback snapshot available');
-    failures.push(item.slug);
-    continue;
-  }
-  item.wayback = `https://web.archive.org/web/${ts}/${snapUrl}`;
-  if (item.kind === 'video') continue;
 
   const file = path.join(OUT, item.slug, 'snapshot.pdf');
-  if (fs.existsSync(file) && !force) {
-    console.log('  snapshot already saved');
-    continue;
+  const needPdf = item.kind !== 'video' && (force || !fs.existsSync(file));
+  if (item.wayback && !needPdf) continue;
+
+  // Candidate snapshots: the one already recorded, else the closest capture of
+  // the URL or of one of `altUrls` (where the same page has also lived, e.g.
+  // before a publication moved). A capture of an error page is skipped.
+  const known = item.wayback?.match(/\/web\/(\d{14})\/(.+)$/);
+  const candidates = known ? [{ ts: known[1], url: known[2] }] : [];
+  if (!known) {
+    for (const u of [item.url, ...(item.altUrls ?? [])]) {
+      const ts = await closestSnapshot(u);
+      if (ts) candidates.push({ ts, url: u });
+      await sleep(1500);
+    }
+    if (!candidates.length) {
+      const ts = await savePageNow(item.url);
+      if (ts) candidates.push({ ts, url: item.url });
+    }
   }
-  try {
-    await renderPdf(browser, ts, snapUrl, file);
-    console.log(`  saved ${path.relative(ROOT, file)}`);
-  } catch (e) {
-    console.log(`  render failed: ${e.message}`);
+
+  let done = false;
+  for (const c of candidates) {
+    if (needPdf) {
+      try {
+        await renderPdf(browser, c.ts, c.url, file);
+        console.log(`  saved ${path.relative(ROOT, file)} (snapshot ${c.ts} of ${c.url})`);
+      } catch (e) {
+        console.log(`  render failed: ${e.message}`);
+        continue;
+      }
+    }
+    item.wayback = `https://web.archive.org/web/${c.ts}/${c.url}`;
+    done = true;
+    break;
+  }
+  if (!done) {
+    console.log(candidates.length ? '  no usable snapshot' : '  no Wayback snapshot available');
     failures.push(item.slug);
   }
 }

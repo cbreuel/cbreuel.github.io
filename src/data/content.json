@@ -33,10 +33,10 @@
       "desc": "Liveness detection is the ability to differentiate between a live person and a static image of a person, given a set of photos.",
       "url": "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
       "altUrls": [
+        "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45/",
         "https://medium.com/towards-data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
         "https://medium.com/data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
-      ],
-      "wayback": "https://web.archive.org/web/20261216212237/https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
+      ]
     },
     {
       "slug": "ml-careers",
@@ -229,8 +229,14 @@
       "details": "vol. 7, no. 9, Special Issue: SPLAT, December 2008, pages 5–24",
       "url": "https://www.jot.fm/issues/issue_2008_12/article1/",
       "doi": "10.5381/jot.2008.7.9.a1",
-      "pdf": "/archive/jot-2008/article.pdf",
-      "wayback": "https://web.archive.org/web/20260614041701/https://www.jot.fm/issues/issue_2008_12/article1/"
+      "wayback": "https://web.archive.org/web/20260614041701/https://www.jot.fm/issues/issue_2008_12/article1/",
+      "documents": [
+        {
+          "label": "full text (PDF)",
+          "file": "article.pdf",
+          "url": "https://www.jot.fm/issues/issue_2008_12/article1.pdf"
+        }
+      ]
     },
     {
       "slug": "usp-dissertation",
@@ -240,7 +246,14 @@
       "lang": "pt-BR",
       "url": "https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/",
       "doi": "10.11606/D.45.2008.tde-10062008-160304",
-      "wayback": "https://web.archive.org/web/20260715181938/https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/"
+      "wayback": "https://web.archive.org/web/20260715181938/https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/",
+      "documents": [
+        {
+          "label": "full text (PDF)",
+          "file": "dissertation.pdf",
+          "url": "https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/publico/dissertacao_mestrado_cristiano_breuel.pdf"
+        }
+      ]
     }
   ],
   "patents": [
@@ -248,9 +261,11 @@
       "slug": "patent-force-based-assignments",
       "title": "Force-based Assignments",
       "number": "US 2015/0170060 A1",
-      "url": "https://portal.unifiedpatents.com/patents/patent/US-20150170060-A1",
-      "wayback": "https://web.archive.org/web/20260810193846/https://portal.unifiedpatents.com/patents/patent/US-20150170060-A1",
-      "abstract": "A method for assigning locations to persons of a group of persons may include determining, for each person in the group, a number of communications between the person and each other person in the group. A plurality of reservations from reserving persons of the group may be received. A first force-directed graph having a node for each reserving person may be generated. The generating of the graph may include establishing an edge between one or more pairs of reserving persons, and assigning a first weight to the one or more edges that is derived from the number of communications between respective pairs of reserving persons. Each reserving person may be assigned to a location in the area using the first force-directed graph. A resource for a location not assigned to a reserving person may be controlled based on the assigning of reserving persons to locations."
+      "url": "https://patents.google.com/patent/US20150170060A1/en",
+      "abstract": "A method for assigning locations to persons of a group of persons may include determining, for each person in the group, a number of communications between the person and each other person in the group. A plurality of reservations from reserving persons of the group may be received. A first force-directed graph having a node for each reserving person may be generated. The generating of the graph may include establishing an edge between one or more pairs of reserving persons, and assigning a first weight to the one or more edges that is derived from the number of communications between respective pairs of reserving persons. Each reserving person may be assigned to a location in the area using the first force-directed graph. A resource for a location not assigned to a reserving person may be controlled based on the assigning of reserving persons to locations.",
+      "altUrls": [
+        "https://portal.unifiedpatents.com/patents/patent/US-20150170060-A1"
+      ]
     }
   ]
 }
