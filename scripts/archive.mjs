@@ -78,10 +78,26 @@ async function savePageNow(url) {
 }
 
 async function renderPdf(browser, ts, url, file) {
+  // "if_" serves the archived page without the Wayback toolbar; some pages only
+  // render in the normal view, so fall back to it.
+  const views = [`https://web.archive.org/web/${ts}if_/${url}`, `https://web.archive.org/web/${ts}/${url}`];
+  let lastError;
+  for (const view of [...views, ...views]) {
+    try {
+      return await renderOnce(browser, view, file);
+    } catch (e) {
+      lastError = e;
+      console.log(`  attempt failed (${view.includes('if_/') ? 'clean' : 'toolbar'} view): ${e.message.split('\n')[0]}`);
+      await sleep(10000);
+    }
+  }
+  throw lastError;
+}
+
+async function renderOnce(browser, view, file) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
   try {
-    // "if_" serves the archived page without the Wayback toolbar.
-    await page.goto(`https://web.archive.org/web/${ts}if_/${url}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.goto(view, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await page.waitForLoadState('load', { timeout: 60000 }).catch(() => {});
     for (let i = 0; i < 40; i++) {
       await page.mouse.wheel(0, 800);
@@ -89,7 +105,12 @@ async function renderPdf(browser, ts, url, file) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(3000);
-    const text = await page.evaluate(() => document.body?.innerText.length ?? 0);
+    // Count text in same-origin frames too (the toolbar view wraps the page in one).
+    const text = Math.max(
+      ...(await Promise.all(
+        page.frames().map((f) => f.evaluate(() => document.body?.innerText.length ?? 0).catch(() => 0)),
+      )),
+    );
     if (text < 300) throw new Error(`archived page looks empty (${text} chars)`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     await page.emulateMedia({ media: 'screen' });
@@ -109,14 +130,23 @@ const browser = await chromium.launch();
 const failures = [];
 for (const item of items) {
   console.log(`${item.slug}: ${item.url}`);
-  let ts = item.wayback?.match(/\/web\/(\d{14})\//)?.[1] ?? (await closestSnapshot(item.url));
+  // The snapshot may be of the original URL or of one of `altUrls` (places
+  // the same page has lived, e.g. after a publication moved domains).
+  let ts = null, snapUrl = item.url;
+  const known = item.wayback?.match(/\/web\/(\d{14})\/(.+)$/);
+  if (known) [, ts, snapUrl] = known;
+  for (const u of known ? [] : [item.url, ...(item.altUrls ?? [])]) {
+    ts = await closestSnapshot(u);
+    if (ts) { snapUrl = u; break; }
+    await sleep(1500);
+  }
   if (!ts) ts = await savePageNow(item.url);
   if (!ts) {
     console.log('  no Wayback snapshot available');
     failures.push(item.slug);
     continue;
   }
-  item.wayback = `https://web.archive.org/web/${ts}/${item.url}`;
+  item.wayback = `https://web.archive.org/web/${ts}/${snapUrl}`;
   if (item.kind === 'video') continue;
 
   const file = path.join(OUT, item.slug, 'snapshot.pdf');
@@ -125,7 +155,7 @@ for (const item of items) {
     continue;
   }
   try {
-    await renderPdf(browser, ts, item.url, file);
+    await renderPdf(browser, ts, snapUrl, file);
     console.log(`  saved ${path.relative(ROOT, file)}`);
   } catch (e) {
     console.log(`  render failed: ${e.message}`);

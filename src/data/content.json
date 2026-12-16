@@ -31,7 +31,11 @@
       "venue": "Towards Data Science",
       "lang": "en",
       "desc": "Liveness detection is the ability to differentiate between a live person and a static image of a person, given a set of photos.",
-      "url": "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
+      "url": "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
+      "altUrls": [
+        "https://medium.com/towards-data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
+        "https://medium.com/data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
+      ]
     },
     {
       "slug": "ml-careers",
@@ -47,7 +51,10 @@
       "title": "Carreiras em Machine Learning: o Presente e o Futuro",
       "venue": "Revista SBC Horizontes",
       "lang": "pt-BR",
-      "url": "https://horizontes.sbc.org.br/index.php/2020/07/26/carreiras-em-machine-learning/"
+      "url": "https://horizontes.sbc.org.br/index.php/2020/07/26/carreiras-em-machine-learning/",
+      "altUrls": [
+        "http://horizontes.sbc.org.br/index.php/2020/07/26/carreiras-em-machine-learning/"
+      ]
     },
     {
       "slug": "2020-reality-ai",
@@ -75,7 +82,10 @@
       "lang": "en",
       "desc": "As ML matures from research to applied business solutions, so do we need to improve the maturity of its operation processes.",
       "url": "https://towardsdatascience.com/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f",
-      "wayback": "https://web.archive.org/web/20241223200531/https://towardsdatascience.com/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f"
+      "wayback": "https://web.archive.org/web/20241223200531/https://towardsdatascience.com/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f",
+      "altUrls": [
+        "https://medium.com/towards-data-science/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f"
+      ]
     },
     {
       "slug": "mlops-engenharia",
