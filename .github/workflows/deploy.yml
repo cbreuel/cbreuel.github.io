@@ -4,9 +4,19 @@ on:
   push:
     branches:
       - main
+  # Commits made by the archive workflow don't trigger `push`, so redeploy after it.
+  workflow_run:
+    workflows: ['Archive linked content']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -14,14 +24,16 @@ jobs:
     steps:
       - name: Check out your repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build your site
         run: npm run build

@@ -1,16 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-import tailwindcss from '@tailwindcss/vite';
-
-// https://astro.build/config
+// When the custom domain is switched over (see README), change `site` to
+// 'https://cristiano.breuel.com.br' and add public/CNAME.
 export default defineConfig({
   site: 'https://cbreuel.github.io',
-  integrations: [mdx(), sitemap()],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
+  integrations: [sitemap()],
 });

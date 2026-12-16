@@ -1,0 +1,245 @@
+{
+  "name": "Cristiano Breuel",
+  "tagline": "AI/ML Engineer, Technical Leader",
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/cristiano-breuel/"
+    },
+    {
+      "label": "Medium",
+      "url": "https://medium.com/@cbreuel"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/cbreuel"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "precog",
+      "title": "Presenting Precog, Nubank's Real Time Event AI",
+      "venue": "Building Nubank",
+      "lang": "en",
+      "desc": "Understand the promising future of Precog and customer representation AI at Nubank.",
+      "url": "https://building.nubank.com/presenting-precog-nubanks-real-time-event-ai/",
+      "wayback": "https://web.archive.org/web/20260814204606/https://building.nubank.com/presenting-precog-nubanks-real-time-event-ai/"
+    },
+    {
+      "slug": "liveness-detection",
+      "title": "Implementing Liveness Detection with Google ML Kit",
+      "venue": "Towards Data Science",
+      "lang": "en",
+      "desc": "Liveness detection is the ability to differentiate between a live person and a static image of a person, given a set of photos.",
+      "url": "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
+    },
+    {
+      "slug": "ml-careers",
+      "title": "Want a Career in Machine Learning? Here's What You Need to Know.",
+      "venue": "Built In",
+      "lang": "en",
+      "desc": "There are many paths to a career in machine learning. How do you know which one to take?",
+      "url": "https://builtin.com/machine-learning/machine-learning-careers",
+      "wayback": "https://web.archive.org/web/20250910061536/https://builtin.com/machine-learning/machine-learning-careers"
+    },
+    {
+      "slug": "carreiras-ml",
+      "title": "Carreiras em Machine Learning: o Presente e o Futuro",
+      "venue": "Revista SBC Horizontes",
+      "lang": "pt-BR",
+      "url": "https://horizontes.sbc.org.br/index.php/2020/07/26/carreiras-em-machine-learning/"
+    },
+    {
+      "slug": "2020-reality-ai",
+      "title": "2020: The Year of Reality in AI",
+      "venue": "LinkedIn",
+      "lang": "en",
+      "desc": "Artificial Intelligence, Machine Learning, Deep Learning, Neural Networks. In the past few years, these technical terms have become unavoidable buzzwords.",
+      "url": "https://www.linkedin.com/pulse/2020-year-reality-ai-cristiano-breuel/",
+      "wayback": "https://web.archive.org/web/20250722152451/https://www.linkedin.com/pulse/2020-year-reality-ai-cristiano-breuel/",
+      "translation": "2020-realidade-ia"
+    },
+    {
+      "slug": "2020-realidade-ia",
+      "title": "2020: O Ano da Realidade na Inteligência Artificial",
+      "venue": "LinkedIn",
+      "lang": "pt-BR",
+      "desc": "Inteligência Artificial, Machine Learning, Deep Learning, Redes Neurais. Nos últimos anos, esses termos técnicos se tornaram buzzwords espalhadas por todos os cantos.",
+      "url": "https://www.linkedin.com/pulse/2020-o-ano-da-realidade-na-intelig%C3%AAncia-artificial-cristiano-breuel/",
+      "wayback": "https://web.archive.org/web/20240429184718/https://www.linkedin.com/pulse/2020-o-ano-da-realidade-na-intelig%C3%AAncia-artificial-cristiano-breuel/"
+    },
+    {
+      "slug": "mlops-engineering",
+      "title": "ML Ops: Machine Learning as an Engineering Discipline",
+      "venue": "Towards Data Science",
+      "lang": "en",
+      "desc": "As ML matures from research to applied business solutions, so do we need to improve the maturity of its operation processes.",
+      "url": "https://towardsdatascience.com/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f",
+      "wayback": "https://web.archive.org/web/20241223200531/https://towardsdatascience.com/ml-ops-machine-learning-as-an-engineering-discipline-b86ca4874a3f"
+    },
+    {
+      "slug": "mlops-engenharia",
+      "title": "ML Ops: Machine Learning como disciplina de engenharia",
+      "venue": "Medium",
+      "lang": "pt-BR",
+      "desc": "À medida que o ML evolui da pesquisa para soluções de negócios aplicadas, precisamos melhorar a maturidade de seus processos operacionais.",
+      "url": "https://medium.com/@cbreuel/ml-ops-machine-learning-como-disciplina-de-engenharia-a058770b93dc",
+      "wayback": "https://web.archive.org/web/20260418002510/https://medium.com/@cbreuel/ml-ops-machine-learning-como-disciplina-de-engenharia-a058770b93dc"
+    },
+    {
+      "slug": "itau-kubeflow",
+      "title": "Itaú Unibanco: How we built a CI/CD Pipeline for machine learning with online training in Kubeflow",
+      "venue": "Google Cloud Blog",
+      "lang": "en",
+      "desc": "Itaú Unibanco built a digital customer service tool that uses natural language processing, built with machine learning, to understand customer questions and respond in real time.",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/itau-unibanco-how-we-built-a-cicd-pipeline-for-machine-learning-with-online-training-in-kubeflow",
+      "wayback": "https://web.archive.org/web/20260721084123/https://cloud.google.com/blog/products/ai-machine-learning/itau-unibanco-how-we-built-a-cicd-pipeline-for-machine-learning-with-online-training-in-kubeflow"
+    },
+    {
+      "slug": "bigquery-row-level",
+      "title": "How To Control Access To BigQuery At Row Level With Groups",
+      "venue": "Google Cloud Community (Medium)",
+      "lang": "en",
+      "url": "https://medium.com/google-cloud/how-to-control-access-to-bigquery-at-row-level-with-groups-1cbccb111d9e",
+      "wayback": "https://web.archive.org/web/20230709015912/https://medium.com/google-cloud/how-to-control-access-to-bigquery-at-row-level-with-groups-1cbccb111d9e"
+    }
+  ],
+  "talks": [
+    {
+      "slug": "yt-Z42UL_4AQvI",
+      "title": "O que é MLOps?",
+      "venue": "Nubank Machine Learning Meetup",
+      "lang": "pt-BR",
+      "url": "https://www.youtube.com/watch?v=Z42UL_4AQvI",
+      "image": "/img/yt-Z42UL_4AQvI.jpg",
+      "kind": "video",
+      "wayback": "https://web.archive.org/web/20260703230220/https://www.youtube.com/watch?v=Z42UL_4AQvI"
+    },
+    {
+      "slug": "yt-kJ_FLNUK6P0",
+      "title": "Painel: MLOps no Nubank, Wildlife e BCG",
+      "venue": "Nubank Machine Learning Meetup",
+      "lang": "pt-BR",
+      "url": "https://www.youtube.com/watch?v=kJ_FLNUK6P0",
+      "image": "/img/yt-kJ_FLNUK6P0.jpg",
+      "kind": "video",
+      "wayback": "https://web.archive.org/web/20210823054347/https://www.youtube.com/watch?v=kJ_FLNUK6P0"
+    },
+    {
+      "slug": "yt-ry_P5D_d7XA",
+      "title": "Building a Fintech on ML",
+      "venue": "MLOps.community Meetup #18",
+      "lang": "en",
+      "date": "June 2020",
+      "url": "https://www.youtube.com/watch?v=ry_P5D_d7XA",
+      "image": "/img/yt-ry_P5D_d7XA.jpg",
+      "kind": "video",
+      "wayback": "https://web.archive.org/web/20240214140823/https://www.youtube.com/watch?v=ry_P5D_d7XA"
+    },
+    {
+      "slug": "yt-2dJYV06NC-Y",
+      "title": "O que é MLOps?",
+      "venue": "Datafest Campinas",
+      "lang": "pt-BR",
+      "date": "December 2019",
+      "url": "https://www.youtube.com/watch?v=2dJYV06NC-Y",
+      "image": "/img/yt-2dJYV06NC-Y.jpg",
+      "kind": "video"
+    },
+    {
+      "slug": "hipsters-171",
+      "title": "Machine Learning e o MLOps – Hipsters #171",
+      "venue": "Hipsters Ponto Tech (podcast)",
+      "lang": "pt-BR",
+      "url": "https://hipsters.tech/machine-learning-e-o-mlops-hipsters-171/",
+      "image": "/img/hipsters-171.png",
+      "kind": "podcast",
+      "wayback": "https://web.archive.org/web/20260416201303/https://hipsters.tech/machine-learning-e-o-mlops-hipsters-171/"
+    },
+    {
+      "slug": "techday-2011",
+      "title": "Scala & Clojure",
+      "venue": "IBM 2011 Brazilian Software Lab TechDay",
+      "lang": "en",
+      "date": "2011",
+      "url": "https://www.slideshare.net/slideshow/scala-clojure-techday2011/11257253",
+      "image": "/img/techday-2011.jpg",
+      "kind": "slides",
+      "wayback": "https://web.archive.org/web/20210612221210/https://www.slideshare.net/ThadeuRusso/scala-clojure-techday2011"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Vogon",
+      "desc": "Scalable customization of video campaigns: generates personalized video ads at scale for YouTube from a template and a data feed. Built at Google.",
+      "image": "/img/epoca-negocios-vogon.jpg",
+      "imageCaption": "“Ultrapersonalização à brasileira”, Época Negócios",
+      "links": [
+        {
+          "slug": "vogon-github",
+          "title": "google/vogon",
+          "venue": "GitHub",
+          "url": "https://github.com/google/vogon",
+          "wayback": "https://web.archive.org/web/20260809044912/https://github.com/google/vogon"
+        },
+        {
+          "slug": "vogon-think-with-google",
+          "title": "One Message Doesn't Fit All: Creating Personalized Video Ads With Vogon",
+          "venue": "Think with Google",
+          "url": "https://www.thinkwithgoogle.com/intl/en-apac/ad-channel/video/creating-dynamic-personalized-video-ads-vogon/",
+          "dead": true,
+          "wayback": "https://web.archive.org/web/20191122122402/https://www.thinkwithgoogle.com/intl/en-apac/ad-channel/video/creating-dynamic-personalized-video-ads-vogon/"
+        },
+        {
+          "slug": "epoca-negocios-vogon",
+          "title": "Software personaliza anúncios no YouTube",
+          "venue": "Época Negócios",
+          "lang": "pt-BR",
+          "url": "https://epocanegocios.globo.com/Tecnologia/noticia/2017/01/software-personaliza-anuncios-no-youtube.html",
+          "wayback": "https://web.archive.org/web/20200930163609/https://epocanegocios.globo.com/Tecnologia/noticia/2017/01/software-personaliza-anuncios-no-youtube.html"
+        }
+      ]
+    }
+  ],
+  "academic": [
+    {
+      "slug": "join-point-selectors",
+      "title": "Join point selectors",
+      "venue": "SPLAT '07: Proceedings of the 5th Workshop on Software Engineering Properties of Languages and Aspect Technologies",
+      "details": "March 2007, pages 3–es",
+      "url": "https://dl.acm.org/doi/abs/10.1145/1233843.1233846",
+      "doi": "10.1145/1233843.1233846",
+      "wayback": "https://web.archive.org/web/20241119231443/https://dl.acm.org/doi/abs/10.1145/1233843.1233846"
+    },
+    {
+      "slug": "jot-2008",
+      "title": "User-Defined Join Point Selectors: An Extension Mechanism for Pointcut Languages",
+      "venue": "Journal of Object Technology",
+      "details": "vol. 7, no. 9, Special Issue: SPLAT, December 2008, pages 5–24",
+      "url": "https://www.jot.fm/issues/issue_2008_12/article1/",
+      "doi": "10.5381/jot.2008.7.9.a1",
+      "pdf": "/archive/jot-2008/article.pdf",
+      "wayback": "https://web.archive.org/web/20260614041701/https://www.jot.fm/issues/issue_2008_12/article1/index.html"
+    },
+    {
+      "slug": "usp-dissertation",
+      "title": "Seletores de pontos de junção: um mecanismo de extensão para linguagens e arcabouços orientados a aspectos",
+      "venue": "Master's dissertation, Instituto de Matemática e Estatística, Universidade de São Paulo",
+      "details": "2008",
+      "lang": "pt-BR",
+      "url": "https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/",
+      "doi": "10.11606/D.45.2008.tde-10062008-160304",
+      "wayback": "https://web.archive.org/web/20260715181938/https://teses.usp.br/teses/disponiveis/45/45134/tde-10062008-160304/"
+    }
+  ],
+  "patents": [
+    {
+      "slug": "patent-force-based-assignments",
+      "title": "Force-based Assignments",
+      "number": "US 2015/0170060 A1",
+      "url": "https://portal.unifiedpatents.com/patents/patent/US-20150170060-A1",
+      "wayback": "https://web.archive.org/web/20260810193846/https://portal.unifiedpatents.com/patents/patent/US-20150170060-A1",
+      "abstract": "A method for assigning locations to persons of a group of persons may include determining, for each person in the group, a number of communications between the person and each other person in the group. A plurality of reservations from reserving persons of the group may be received. A first force-directed graph having a node for each reserving person may be generated. The generating of the graph may include establishing an edge between one or more pairs of reserving persons, and assigning a first weight to the one or more edges that is derived from the number of communications between respective pairs of reserving persons. Each reserving person may be assigned to a location in the area using the first force-directed graph. A resource for a location not assigned to a reserving person may be controlled based on the assigning of reserving persons to locations."
+    }
+  ]
+}

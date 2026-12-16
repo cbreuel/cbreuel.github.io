@@ -1,0 +1,62 @@
+name: Archive linked content
+
+# Keeps a permanent copy of every page the site links to: makes sure the
+# Internet Archive has it, and commits a PDF of the archived copy under
+# public/archive/. Runs when the content list changes, monthly (to retry
+# anything that failed), or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Re-render snapshots that already exist'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 6 3 * *'
+  push:
+    paths:
+      - 'src/data/content.json'
+      - 'scripts/archive.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Archive
+        run: node scripts/archive.mjs ${{ inputs.force && '--force' || '' }}
+        env:
+          # Optional: Internet Archive keys, used to request captures of pages
+          # the Wayback Machine doesn't have yet.
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+
+      - name: Commit new copies
+        run: |
+          git add public/archive src/data/content.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to archive."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive linked content"
+          git push

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { cachedCopies } from '../lib/archive';
+import data from '../data/content.json';
+
+const items = [
+  ...data.articles.map((a) => ({ ...a, group: 'Articles' })),
+  ...data.talks.map((t) => ({ ...t, group: 'Talks & interviews' })),
+  ...data.projects.flatMap((p) => p.links.map((l) => ({ ...l, group: `Projects — ${p.name}` }))),
+  ...data.academic.map((a) => ({ ...a, group: 'Academic' })),
+  ...data.patents.map((p) => ({ ...p, group: 'Patents' })),
+];
+const groups = [...new Set(items.map((i) => i.group))];
+---
+<Base title={`Archive — ${data.name}`} description="Archived copies of content linked from this site.">
+  <header class="intro">
+    <div>
+      <p class="back"><a href="/">← {data.name}</a></p>
+      <h1>Archive</h1>
+      <p class="tagline">Preserved copies of everything linked from the home page.</p>
+    </div>
+  </header>
+  <main>
+    {groups.map((g) => (
+      <section>
+        <h2>{g}</h2>
+        <ol class="entries compact">
+          {items.filter((i) => i.group === g).map((i) => {
+            const copies = cachedCopies(i);
+            return (
+              <li>
+                <span class="title">{i.title}</span>
+                <span class="meta"><a href={i.url}>original</a>{i.dead && ' (offline)'}
+                  {copies.map((c) => <> · <a href={c.href}>{c.label}</a></>)}
+                  {copies.length === 0 && ' · no archived copy yet'}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+    <section>
+      <h2>Previous site</h2>
+      <p class="meta">
+        The Google Sites version of this page, as captured on 16 December 2026:
+        <a href="/archive/google-sites/screenshot.jpg">full-page screenshot</a> ·
+        <a href="/archive/google-sites/index.original.html">original HTML</a> (not functional offline).
+      </p>
+    </section>
+  </main>
+</Base>
