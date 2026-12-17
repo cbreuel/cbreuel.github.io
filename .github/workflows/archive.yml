@@ -14,6 +14,7 @@ on:
   schedule:
     - cron: '17 6 3 * *'
   push:
+    branches: [main]
     paths:
       - 'src/data/content.json'
       - 'scripts/archive.mjs'
@@ -31,6 +32,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -59,4 +62,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git commit -m "Archive linked content"
-          git push
+          # Other commits may have landed while this ran: replay on top of them.
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 10
+          done
+          exit 1

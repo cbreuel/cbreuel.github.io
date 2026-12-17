@@ -90,6 +90,8 @@ async function renderPdf(browser, ts, url, file) {
     } catch (e) {
       lastError = e;
       console.log(`  attempt failed (${view.includes('if_/') ? 'clean' : 'toolbar'} view): ${e.message.split('\n')[0]}`);
+      // A capture of an error page won't get better by retrying.
+      if (e.message.includes('is an error page')) break;
       await sleep(10000);
     }
   }
@@ -191,6 +193,8 @@ for (const item of items) {
   // before a publication moved). A capture of an error page is skipped.
   const known = item.wayback?.match(/\/web\/(\d{14})\/(.+)$/);
   const candidates = known ? [{ ts: known[1], url: known[2] }] : [];
+  // Recorded snapshots are not re-requested; otherwise one fresh capture at most.
+  let requestedCapture = Boolean(known);
   if (!known) {
     for (const u of [item.url, ...(item.altUrls ?? [])]) {
       const ts = await closestSnapshot(u);
@@ -198,13 +202,23 @@ for (const item of items) {
       await sleep(1500);
     }
     if (!candidates.length) {
+      requestedCapture = true;
       const ts = await savePageNow(item.url);
       if (ts) candidates.push({ ts, url: item.url });
     }
   }
 
   let done = false;
-  for (const c of candidates) {
+  for (let i = 0; i < candidates.length || (!done && !requestedCapture); i++) {
+    if (i >= candidates.length) {
+      // Every existing capture was unusable (e.g. of an old address that now
+      // shows "not found"): ask for a fresh capture of the current address.
+      requestedCapture = true;
+      const ts = await savePageNow(item.url);
+      if (!ts || candidates.some((c) => c.ts === ts && c.url === item.url)) break;
+      candidates.push({ ts, url: item.url });
+    }
+    const c = candidates[i];
     if (needPdf) {
       try {
         await renderPdf(browser, c.ts, c.url, file);
