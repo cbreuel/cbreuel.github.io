@@ -31,11 +31,10 @@
       "venue": "Towards Data Science",
       "lang": "en",
       "desc": "Liveness detection is the ability to differentiate between a live person and a static image of a person, given a set of photos.",
-      "url": "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
+      "url": "https://medium.com/data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
       "altUrls": [
-        "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45/",
-        "https://medium.com/towards-data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
-        "https://medium.com/data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
+        "https://towardsdatascience.com/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45",
+        "https://medium.com/towards-data-science/implementing-liveness-detection-with-google-ml-kit-5e8c9f6dba45"
       ]
     },
     {

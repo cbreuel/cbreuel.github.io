@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cache from '../components/Cache.astro';
+import Title from '../components/Title.astro';
+import { linkFor } from '../lib/archive';
 import data from '../data/content.json';
 
 const { name, tagline, social, articles, talks, projects, academic, patents } = data;
@@ -14,7 +15,6 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
         {social.map((s) => <a href={s.url} rel="me">{s.label}</a>)}
       </nav>
     </div>
-    <img class="portrait" src="/img/portrait.jpg" alt={`${name} speaking at an event`} width="1280" height="898" />
   </header>
 
   <nav class="toc" aria-label="Sections">
@@ -31,10 +31,9 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
       <ol class="entries">
         {articles.map((a) => (
           <li lang={a.lang === 'pt-BR' ? 'pt-BR' : undefined}>
-            <a class="title" href={a.url}>{a.title}</a>
+            <Title item={a} />
             <span class="meta">{a.venue}{a.lang === 'pt-BR' && <span class="lang">Portuguese</span>}</span>
             {a.desc && <p>{a.desc}</p>}
-            <Cache item={a} />
           </li>
         ))}
       </ol>
@@ -45,18 +44,17 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
       <ol class="talks">
         {talks.map((t) => (
           <li lang={t.lang === 'pt-BR' ? 'pt-BR' : undefined}>
-            <a class="thumb" href={t.url} aria-hidden="true" tabindex="-1">
+            <a class="thumb" href={linkFor(t)} aria-hidden="true" tabindex="-1">
               <img src={t.image} alt="" loading="lazy" width="480" height="360" />
               {t.kind === 'video' && <span class="play">▶</span>}
             </a>
             <div>
-              <a class="title" href={t.url}>{t.title}</a>
+              <Title item={t} />
               <span class="meta">
                 {t.venue}{t.date && <> · {t.date}</>}
                 {t.lang === 'pt-BR' && <span class="lang">Portuguese</span>}
                 <span class="kind">{t.kind}</span>
               </span>
-              <Cache item={t} />
             </div>
           </li>
         ))}
@@ -77,9 +75,8 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
             <ul class="entries compact">
               {p.links.map((l) => (
                 <li lang={l.lang === 'pt-BR' ? 'pt-BR' : undefined}>
-                  <a class="title" href={l.url}>{l.title}</a>
+                  <Title item={l} />
                   <span class="meta">{l.venue}{l.lang === 'pt-BR' && <span class="lang">Portuguese</span>}</span>
-                  <Cache item={l} />
                 </li>
               ))}
             </ul>
@@ -93,10 +90,9 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
       <ol class="entries">
         {academic.map((a) => (
           <li lang={a.lang === 'pt-BR' ? 'pt-BR' : undefined}>
-            <a class="title" href={a.url}>{a.title}</a>
+            <Title item={a} />
             <span class="meta"><em>{a.venue}</em>, {a.details}</span>
             <span class="meta">doi: <a href={`https://doi.org/${a.doi}`}>{a.doi}</a></span>
-            <Cache item={a} />
           </li>
         ))}
       </ol>
@@ -107,21 +103,13 @@ const { name, tagline, social, articles, talks, projects, academic, patents } = 
       <ol class="entries">
         {patents.map((p) => (
           <li>
-            <a class="title" href={p.url}>{p.title}</a>
+            <Title item={p} />
             <span class="meta">{p.number}</span>
             <p>{p.abstract}</p>
-            <Cache item={p} />
           </li>
         ))}
       </ol>
     </section>
   </main>
 
-  <footer>
-    <p>
-      Linked articles are preserved in case the originals move or disappear: “saved copy” links
-      point to PDF snapshots kept with this site, “Wayback Machine” links to the Internet Archive.
-      See the <a href="/archive/">archive index</a>.
-    </p>
-  </footer>
 </Base>

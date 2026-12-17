@@ -25,3 +25,12 @@ export function cachedCopies(item: Item): Cached {
   if (item.wayback) out.push({ label: 'Wayback Machine', href: item.wayback });
   return out;
 }
+
+// Where a title should point: the original while it is online; once it is
+// marked `dead`, the archived copy (Wayback page, else the saved PDF).
+export function linkFor(item: Item & { url: string; dead?: boolean }): string | undefined {
+  if (!item.dead) return item.url;
+  if (item.wayback) return item.wayback;
+  if (item.slug && saved(item.slug, 'snapshot.pdf')) return `/archive/${item.slug}/snapshot.pdf`;
+  return undefined;
+}

@@ -6,6 +6,8 @@
 //   2. Render that Wayback copy to public/archive/<slug>/snapshot.pdf, so a
 //      copy is kept with the site itself.
 // Videos (kind: "video") only get step 1: the video files are not stored.
+// Items whose original is gone are marked `dead`; the site then links their
+// title to the archived copy instead.
 //
 // Run on GitHub Actions (see .github/workflows/archive.yml), or locally:
 //   npm i --no-save playwright && npx playwright install chromium
@@ -150,10 +152,27 @@ async function fetchDocument(doc, file) {
   return null;
 }
 
+// Marks an item `dead` when its original is gone: 404/410, or a redirect from
+// a deep link to a site's front page. Never unmarks (that is a manual edit).
+// Other errors (403 from bot protection, timeouts) are not taken as gone.
+async function checkOnline(item) {
+  if (item.dead || item.kind === 'video') return;
+  try {
+    const r = await fetch(item.url, { signal: AbortSignal.timeout(30000) });
+    const depth = (u) => new URL(u).pathname.split('/').filter(Boolean).length;
+    const toFrontPage = r.redirected && depth(item.url) >= 3 && depth(r.url) <= 2;
+    if (r.status === 404 || r.status === 410 || toFrontPage) {
+      item.dead = true;
+      console.log(`  original is gone (${r.status}${toFrontPage ? ', redirected to ' + r.url : ''}); linking to the archive`);
+    }
+  } catch {}
+}
+
 const browser = await chromium.launch();
 const failures = [];
 for (const item of items) {
   console.log(`${item.slug}: ${item.url}`);
+  await checkOnline(item);
 
   for (const doc of item.documents ?? []) {
     const file = path.join(OUT, item.slug, doc.file);

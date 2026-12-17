@@ -1,0 +1,6 @@
+---
+import { linkFor } from '../lib/archive';
+const { item } = Astro.props;
+const href = linkFor(item);
+---
+{href ? <a class="title" href={href}>{item.title}</a> : <span class="title">{item.title}</span>}

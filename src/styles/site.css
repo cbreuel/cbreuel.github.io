@@ -51,15 +51,6 @@ h1, h2, h3 { font-weight: normal; line-height: 1.25; }
 }
 .intro h1 { font-size: 2.4rem; margin: 0; letter-spacing: -0.01em; }
 .tagline { margin: 0.25rem 0 1rem; color: var(--muted); font-size: 1.15rem; font-style: italic; }
-.portrait {
-  width: 9.5rem;
-  height: 9.5rem;
-  object-fit: cover;
-  object-position: 62% 30%;
-  border-radius: 50%;
-  flex: none;
-  filter: grayscale(0.25);
-}
 .social, .toc { font-family: var(--sans); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
 .toc { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
 .toc a, .social a { text-decoration: none; }
@@ -85,15 +76,14 @@ h3 { font-size: 1.35rem; margin: 0 0 0.4rem; }
 .entries p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.98rem; }
 
 .title { font-size: 1.1rem; display: block; }
-.meta, .cache {
+.meta {
   display: block;
   font-family: var(--sans);
   font-size: 0.8rem;
   color: var(--muted);
   margin-top: 0.15rem;
 }
-.cache { color: var(--faint); margin-top: 0.3rem; }
-.cache a, .meta a { color: inherit; }
+.meta a { color: inherit; }
 .lang, .kind {
   margin-left: 0.5rem;
   padding: 0 0.4em;
@@ -121,20 +111,9 @@ h3 { font-size: 1.35rem; margin: 0 0 0.4rem; }
 .project figcaption { font-family: var(--sans); font-size: 0.75rem; color: var(--faint); margin-top: 0.4rem; }
 .project > div > p { margin: 0 0 1.25rem; }
 
-footer {
-  margin-top: 3.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  color: var(--faint);
-}
-footer a { color: inherit; }
 
 @media (max-width: 640px) {
   body { padding-top: 2rem; }
-  .intro { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
-  .portrait { width: 6.5rem; height: 6.5rem; }
   .intro h1 { font-size: 2rem; }
   .talks > li { grid-template-columns: 6.5rem 1fr; gap: 0.9rem; }
   .project { grid-template-columns: 1fr; }
