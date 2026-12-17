@@ -17,6 +17,14 @@
   ],
   "articles": [
     {
+      "slug": "foundation-models-finances",
+      "title": "Understanding Our Customers' Finances Through Foundation Models",
+      "venue": "Building Nubank",
+      "lang": "en",
+      "desc": "Foundation models for financial data that automate the discovery of insights from transactions, enhancing customer understanding and meeting their financial needs.",
+      "url": "https://building.nu.com/understanding-our-customers-finances-through-foundation-models/"
+    },
+    {
       "slug": "precog",
       "title": "Presenting Precog, Nubank's Real Time Event AI",
       "venue": "Building Nubank",
