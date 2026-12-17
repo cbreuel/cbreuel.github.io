@@ -55,19 +55,7 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-## Moving the domain from Google Sites
+## Domain
 
-The site is currently published at https://cbreuel.github.io. To serve it at
-`cristiano.breuel.com.br`:
-
-1. In the Google Sites settings, remove the custom domain from the old site.
-2. At the DNS provider for `breuel.com.br`, point `cristiano` to GitHub:
-   a `CNAME` record `cristiano` → `cbreuel.github.io.` (replacing the Google one, usually
-   `ghs.googlehosted.com`).
-3. Add a file `public/CNAME` containing `cristiano.breuel.com.br`, and set `site` in
-   `astro.config.mjs` to `https://cristiano.breuel.com.br`. Push to `main`.
-4. In GitHub, under repository **Settings → Pages**, check the custom domain and tick
-   **Enforce HTTPS** once the certificate has been issued.
-
-Do step 3 only after step 2: with a `CNAME` file in place, cbreuel.github.io redirects to the
-custom domain, which would still show the old site until DNS changes.
+The site is served at https://cristiano.breuel.com.br (`public/CNAME`), via a `CNAME` record
+`cristiano` → `cbreuel.github.io.` in the breuel.com.br zone at Registro.br.
